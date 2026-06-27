@@ -1,525 +1,59 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>IA Chatbot TechSolutions - Yarolt Gonzalez</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        :root {
-            --primary: #010409;
-            --accent: #22d3ee;
-            --emerald: #10b981;
-            --bg-card: rgba(13, 17, 23, 0.98);
-        }
 
-        body {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            background-color: var(--primary);
-            color: #f1f5f9;
-            margin: 0; padding: 0;
-            overflow-x: hidden;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-        /* Estilo para impresión (PDF) */
-        @media print {
-            .no-print { display: none !important; }
-            .slide { 
-                display: flex !important; 
-                page-break-after: always; 
-                height: 100vh !important;
-                background: #010409 !important;
-                color: white !important;
-                -webkit-print-color-adjust: exact;
-            }
-            body { background: white; }
-            .glass-container { border: none !important; box-shadow: none !important; width: 100% !important; max-width: none !important; height: auto !important; }
-        }
+<title>Un Pequeño Universo Para Ti ❤️</title>
 
-        .glass-container {
-            background: var(--bg-card);
-            backdrop-filter: blur(30px);
-            border: 1px solid rgba(255, 255, 255, 0.15);
-            box-shadow: 0 50px 100px -20px rgba(0, 0, 0, 1);
-            width: 95%;
-            max-width: 1200px;
-            min-height: 85vh;
-            margin: 2rem auto;
-            position: relative;
-            display: flex;
-            flex-direction: column;
-            border-radius: 4rem;
-            overflow: hidden;
-        }
+<link rel="stylesheet" href="style.css">
 
-        .slide {
-            display: none;
-            flex: 1;
-            padding: 3rem;
-            flex-direction: column;
-            animation: fadeIn 0.6s ease-out;
-        }
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
 
-        .slide.active { display: flex; }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        h1, h2 {
-            line-height: 1.7 !important; /* Interlineado para tildes */
-            letter-spacing: -0.01em;
-        }
-
-        /* Robot Wave Anim */
-        @keyframes wave {
-            0%, 100% { transform: rotate(0deg); }
-            20% { transform: rotate(15deg); }
-            80% { transform: rotate(-15deg); }
-        }
-        .bot-wave { animation: wave 2s infinite ease-in-out; transform-origin: bottom center; }
-
-        .btn-nav {
-            transition: all 0.3s ease;
-        }
-        .btn-nav:hover { background: var(--accent); color: black; transform: scale(1.05); }
-
-        .export-btn {
-            position: fixed;
-            top: 20px;
-            right: 20px;
-            z-index: 500;
-            background: rgba(34, 211, 238, 0.2);
-            border: 1px solid var(--accent);
-            padding: 10px 20px;
-            border-radius: 50px;
-            color: var(--accent);
-            font-weight: 800;
-            cursor: pointer;
-            transition: 0.3s;
-        }
-        .export-btn:hover { background: var(--accent); color: black; }
-
-        @media (max-width: 768px) {
-            .glass-container { margin: 10px; width: 95%; border-radius: 2rem; }
-            .slide { padding: 1.5rem; }
-            .export-btn { top: auto; bottom: 100px; right: 20px; font-size: 12px; }
-        }
-    </style>
 </head>
-<body class="bg-[#010409]">
 
-    <!-- Botón de Exportación Directa -->
-    <button class="export-btn no-print" onclick="window.print()">
-        <i class="fa-solid fa-file-pdf mr-2"></i> EXPORTAR A PDF
-    </button>
+<body>
 
-    <div class="fixed top-0 left-0 w-full h-1.5 bg-black z-[100] no-print">
-        <div id="progress-bar" class="h-full bg-gradient-to-r from-cyan-400 to-emerald-500 transition-all duration-500" style="width: 0%"></div>
+<!-- Música -->
+<audio id="musica" loop>
+    <source src="musica.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Estrellas -->
+<div id="stars"></div>
+
+<!-- Partículas -->
+<div id="particles"></div>
+
+<!-- Luna -->
+<div class="moon"></div>
+
+<!-- Corazones -->
+<div id="hearts"></div>
+
+<!-- Bienvenida -->
+<section id="welcome">
+
+    <div class="glass">
+
+        <h1>✨ Un pequeño universo ✨</h1>
+
+        <h2>Hecho únicamente para ti</h2>
+
+        <div id="texto"></div>
+
+        <button id="btnComenzar">
+
+            Comenzar ❤️
+
+        </button>
+
     </div>
 
-    <!-- MAIN APP CONTAINER -->
-    <div class="w-full flex items-center justify-center min-h-screen">
-        <main class="glass-container">
-            
-            <!-- SLIDE 1: PORTADA CON CHATBOT -->
-            <div class="slide active items-center justify-center text-center space-y-6" data-title="Portada">
-                <div class="space-y-1">
-                    <h3 class="text-cyan-400 font-black tracking-[0.5em] text-sm md:text-lg uppercase">Universidad Simón Bolívar</h3>
-                    <div class="w-32 h-1 bg-cyan-500 mx-auto rounded-full"></div>
-                    <p class="text-slate-500 text-[10px] font-bold uppercase tracking-widest pt-1">Gerencia Tecnológica de la Industria</p>
-                </div>
-                
-                <div class="relative py-4">
-                    <div class="absolute -top-10 -right-20 bg-cyan-500 text-slate-950 font-black px-8 py-3 rounded-2xl rounded-bl-none shadow-2xl text-xl animate-pulse">¡Hola!</div>
-                    <div class="p-8 bg-cyan-500/10 rounded-full border-2 border-cyan-500/30 shadow-2xl">
-                        <i class="fa-solid fa-robot text-8xl text-cyan-400 bot-wave"></i>
-                    </div>
-                </div>
+</section>
 
-                <div class="space-y-4">
-                    <h1 class="text-4xl md:text-6xl font-black text-white leading-tight">Plan de Herramienta:<br><span class="text-cyan-400">IA Chatbot Conversacional</span></h1>
-                    <p class="text-xl text-slate-300 font-light italic">Estrategia de Transformación Digital 2026</p>
-                </div>
+<script src="script.js"></script>
 
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 w-full max-w-4xl text-left bg-black/50 p-8 rounded-[2.5rem] border border-white/10 shadow-2xl mt-4">
-                    <div class="flex items-center gap-5">
-                        <div class="p-4 bg-cyan-500/20 rounded-2xl"><i class="fa-solid fa-user-graduate text-cyan-400 text-xl"></i></div>
-                        <div><p class="text-[10px] text-slate-500 uppercase font-black">Estudiante</p><p class="text-white font-bold">Yarolt Francisco Gonzalez Vasquez</p></div>
-                    </div>
-                    <div class="flex items-center gap-5">
-                        <div class="p-4 bg-cyan-500/20 rounded-2xl"><i class="fa-solid fa-chalkboard-user text-cyan-400 text-xl"></i></div>
-                        <div><p class="text-[10px] text-slate-500 uppercase font-black">Docente</p><p class="text-white font-bold">Jorge Alberto Camargo Barbosa</p></div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- SLIDE 2: CONTEXTO GENERAL -->
-            <div class="slide flex-col space-y-10" data-title="Análisis Contexto">
-                <div class="flex items-center gap-5">
-                    <div class="p-4 bg-cyan-500/10 rounded-2xl border border-cyan-500/20"><i class="fa-solid fa-globe text-cyan-400 text-3xl"></i></div>
-                    <h2 class="text-4xl font-black text-white tracking-tighter">Análisis de Contexto Industrial</h2>
-                </div>
-                <div class="flex-1 overflow-y-auto space-y-10">
-                    <div class="p-10 bg-slate-900/80 rounded-[3rem] border border-white/5 relative">
-                        <i class="fa-solid fa-chart-area text-cyan-500/10 text-9xl absolute top-4 right-10"></i>
-                        <p class="text-xl md:text-2xl text-slate-200 font-light leading-relaxed">
-                            En Colombia, la digitalización de servicios creció un 42% en 2024. TechSolutions debe adoptar IA para evitar la obsolescencia ante competidores globales digitalizados que operan con costos marginales bajos.
-                        </p>
-                    </div>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                        <div class="p-8 bg-black/60 rounded-3xl border border-blue-500/20 text-center flex flex-col items-center">
-                            <i class="fa-solid fa-chart-line-up text-blue-400 text-4xl mb-4"></i>
-                            <p class="text-5xl font-black text-white">42%</p>
-                            <p class="text-[10px] uppercase font-bold text-slate-500 mt-2">Crecimiento IA Local</p>
-                        </div>
-                        <div class="p-8 bg-black/60 rounded-3xl border-emerald-500/20 text-center flex flex-col items-center">
-                            <i class="fa-solid fa-users-viewfinder text-emerald-400 text-4xl mb-4"></i>
-                            <p class="text-5xl font-black text-white">x3</p>
-                            <p class="text-[10px] uppercase font-bold text-slate-500 mt-2">Demanda del Mercado</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- SLIDE 3: OBJETIVOS -->
-            <div class="slide flex-col space-y-8" data-title="Objetivos">
-                <div class="flex items-center gap-5">
-                    <div class="p-4 bg-cyan-500/10 rounded-2xl border border-cyan-500/20"><i class="fa-solid fa-bullseye text-cyan-400 text-3xl"></i></div>
-                    <h2 class="text-4xl font-black text-white tracking-tighter">Objetivo del Plan</h2>
-                </div>
-                <div class="p-12 bg-slate-900 rounded-[4rem] text-center border border-white/10 shadow-2xl relative">
-                    <p class="text-3xl text-slate-100 font-light leading-snug">
-                        Optimizar la operatividad mediante un sistema de IA que logre una <span class="text-cyan-400 font-black">reducción del 40% en costos directos</span> garantizando atención 24/7.
-                    </p>
-                </div>
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <div class="p-6 bg-slate-800/40 rounded-3xl border-l-8 border-cyan-500 flex items-center gap-6"><i class="fa-solid fa-database text-cyan-500"></i> <span class="text-sm font-bold uppercase">Normalizar datos (60 días)</span></div>
-                    <div class="p-6 bg-slate-800/40 rounded-3xl border-l-8 border-cyan-500 flex items-center gap-6"><i class="fa-solid fa-robot text-cyan-500"></i> <span class="text-sm font-bold uppercase">80% Autonomía N0</span></div>
-                </div>
-            </div>
-
-            <!-- SLIDE 4: CARACTERÍSTICAS -->
-            <div class="slide flex-col space-y-10" data-title="Características">
-                <div class="flex items-center gap-5">
-                    <div class="p-4 bg-cyan-500/10 rounded-2xl border border-cyan-500/20"><i class="fa-solid fa-microchip text-cyan-400 text-3xl"></i></div>
-                    <h2 class="text-4xl font-black text-white tracking-tighter">Características de la Herramienta</h2>
-                </div>
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 flex-1 items-center">
-                    <div class="p-10 bg-slate-900 rounded-[3.5rem] border border-white/5 text-center space-y-6 shadow-xl">
-                        <i class="fa-solid fa-brain text-cyan-500 text-5xl"></i>
-                        <h4 class="text-white font-bold uppercase">NLP Avanzado</h4>
-                        <p class="text-slate-500 text-xs">Entiende lenguaje técnico local.</p>
-                    </div>
-                    <div class="p-10 bg-slate-900 rounded-[3.5rem] border border-white/5 text-center space-y-6 shadow-xl">
-                        <i class="fa-solid fa-sync text-cyan-500 text-5xl"></i>
-                        <h4 class="text-white font-bold uppercase">Sincronía API</h4>
-                        <p class="text-slate-500 text-xs">Conexión con CRM y ERP corporativo.</p>
-                    </div>
-                    <div class="p-10 bg-slate-900 rounded-[3.5rem] border border-white/5 text-center space-y-6 shadow-xl">
-                        <i class="fa-solid fa-shield-halved text-cyan-500 text-5xl"></i>
-                        <h4 class="text-white font-bold uppercase">Ciberseguridad</h4>
-                        <p class="text-slate-500 text-xs">Cifrado AES-256 y Ley 1581.</p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- SLIDE 5: ALCANCE -->
-            <div class="slide flex-col space-y-10" data-title="Alcance">
-                <div class="flex items-center gap-5">
-                    <div class="p-4 bg-cyan-500/10 rounded-2xl border border-cyan-500/20"><i class="fa-solid fa-expand text-cyan-400 text-3xl"></i></div>
-                    <h2 class="text-4xl font-black text-white tracking-tighter">Alcance de Aplicación</h2>
-                </div>
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-12 flex-1">
-                    <div class="p-10 bg-slate-800/40 rounded-[3rem] border border-white/10 space-y-6 shadow-2xl">
-                        <h4 class="text-cyan-400 font-black text-xs uppercase tracking-widest border-b border-white/10 pb-2 flex items-center gap-4"><i class="fa-solid fa-share-nodes"></i> Canales de Entrada</h4>
-                        <div class="space-y-4">
-                            <div class="p-6 bg-black/40 rounded-2xl flex items-center gap-6"><i class="fa-brands fa-whatsapp text-emerald-500 text-3xl"></i> <span class="text-lg font-bold">WhatsApp Business</span></div>
-                            <div class="p-6 bg-black/40 rounded-2xl flex items-center gap-6"><i class="fa-solid fa-globe text-cyan-500 text-3xl"></i> <span class="text-lg font-bold">Widget Portal Web</span></div>
-                        </div>
-                    </div>
-                    <div class="p-10 bg-cyan-500/10 rounded-[3rem] border border-cyan-500/20 flex flex-col justify-center text-center gap-10">
-                        <i class="fa-solid fa-check-double text-cyan-400 text-7xl opacity-40"></i>
-                        <p class="text-3xl text-white font-black leading-tight">Resolución Autónoma del 85% del volumen de tickets iniciales.</p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- SLIDE 6: VALOR AGREGADO -->
-            <div class="slide flex-col space-y-8" data-title="Valor Agregado">
-                <div class="flex items-center gap-5">
-                    <div class="p-4 bg-cyan-500/10 rounded-2xl border border-cyan-500/20"><i class="fa-solid fa-gem text-cyan-400 text-3xl"></i></div>
-                    <h2 class="text-4xl font-black text-white tracking-tighter">Valor Agregado</h2>
-                </div>
-                <div class="flex-1 flex flex-col justify-center">
-                    <div class="p-12 bg-slate-900 rounded-[4rem] border-l-[16px] border-cyan-500 shadow-2xl relative overflow-hidden group">
-                        <i class="fa-solid fa-infinity text-cyan-500/5 text-[20rem] absolute inset-0 flex items-center justify-center pointer-events-none group-hover:scale-110 transition-transform duration-1000"></i>
-                        <p class="text-3xl text-slate-100 font-light italic leading-relaxed px-12 relative z-10 text-center">
-                            Transición de un soporte horario administrativo a disponibilidad total 24/7/365. El cliente es atendido en el segundo que lo requiere.
-                        </p>
-                    </div>
-                    <div class="grid grid-cols-3 gap-6 mt-12">
-                        <div class="p-6 bg-black/60 rounded-3xl text-center border border-white/10 flex flex-col items-center gap-3 group hover:border-cyan-500 transition-all"><i class="fa-solid fa-clock text-cyan-400 text-2xl group-hover:scale-125 transition-transform"></i><p class="text-[9px] font-black uppercase text-slate-500">Instantáneo</p></div>
-                        <div class="p-6 bg-black/60 rounded-3xl text-center border border-white/10 flex flex-col items-center gap-3 group hover:border-cyan-500 transition-all"><i class="fa-solid fa-calendar-check text-cyan-400 text-2xl group-hover:scale-125 transition-transform"></i><p class="text-[9px] font-black uppercase text-slate-500">24/7/365</p></div>
-                        <div class="p-6 bg-black/60 rounded-3xl text-center border border-white/10 flex flex-col items-center gap-3 group hover:border-cyan-500 transition-all"><i class="fa-solid fa-magnifying-glass-chart text-cyan-400 text-2xl group-hover:scale-125 transition-transform"></i><p class="text-[9px] font-black uppercase text-slate-500">Analítica</p></div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- SLIDE 7: PARTES INTERESADAS -->
-            <div class="slide flex-col space-y-10" data-title="Stakeholders">
-                <div class="flex items-center gap-6">
-                    <div class="p-5 bg-cyan-500/10 rounded-3xl border border-cyan-500/20"><i class="fa-solid fa-users-gear text-cyan-400 text-4xl"></i></div>
-                    <h2 class="text-5xl font-black text-white tracking-tighter">Partes Interesadas</h2>
-                </div>
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-8 flex-1 items-center">
-                    <div class="p-10 bg-slate-900 rounded-[3rem] border-t-8 border-cyan-500 shadow-2xl space-y-6 hover:translate-y-[-10px] transition-transform text-center group">
-                        <i class="fa-solid fa-building-user text-cyan-500 text-5xl group-hover:scale-110 transition-transform"></i>
-                        <h4 class="text-white font-bold uppercase text-xs">Gerencia</h4>
-                        <p class="text-slate-500 text-xs">ROI y rentabilidad anual proyectada.</p>
-                    </div>
-                    <div class="p-10 bg-slate-900 rounded-[3rem] border-t-8 border-indigo-500 shadow-2xl space-y-6 hover:translate-y-[-10px] transition-transform text-center group">
-                        <i class="fa-solid fa-user-astronaut text-indigo-500 text-5xl group-hover:scale-110 transition-transform"></i>
-                        <h4 class="text-white font-bold uppercase text-xs">Ingeniería</h4>
-                        <p class="text-slate-500 text-xs">Liberación de carga repetitiva N0.</p>
-                    </div>
-                    <div class="p-10 bg-slate-900 rounded-[3rem] border-t-8 border-emerald-500 shadow-2xl space-y-6 hover:translate-y-[-10px] transition-transform text-center group">
-                        <i class="fa-solid fa-people-group text-emerald-500 text-5xl group-hover:scale-110 transition-transform"></i>
-                        <h4 class="text-white font-bold uppercase text-xs">Clientes</h4>
-                        <p class="text-slate-500 text-xs">Atención inmediata omnicanal.</p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- SLIDE 8: FODA -->
-            <div class="slide flex-col space-y-4" data-title="FODA">
-                <h2 class="text-4xl font-black text-white text-center mb-4 tracking-tighter">Análisis FODA Estratégico</h2>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 flex-1 overflow-y-auto custom-scroll pr-4">
-                    <div class="foda-card p-10 bg-emerald-500/10 border border-emerald-500/30 rounded-[3.5rem] space-y-4 relative overflow-hidden group">
-                        <i class="fa-solid fa-award text-emerald-500/10 text-9xl absolute -right-6 -bottom-6 group-hover:scale-110 transition-transform"></i>
-                        <h4 class="text-emerald-400 font-black uppercase text-xs tracking-widest flex items-center gap-4"><i class="fa-solid fa-star text-2xl"></i> Fortalezas</h4>
-                        <p class="text-slate-100 text-lg font-medium leading-relaxed">Talento humano certificado e infraestructura propia robusta en Colombia.</p>
-                    </div>
-                    <div class="foda-card p-10 bg-blue-500/10 border border-blue-500/30 rounded-[3.5rem] space-y-4 relative overflow-hidden group">
-                        <i class="fa-solid fa-rocket text-blue-500/10 text-9xl absolute -right-6 -bottom-6 group-hover:scale-110 transition-transform"></i>
-                        <h4 class="text-blue-400 font-black uppercase text-xs tracking-widest flex items-center gap-4"><i class="fa-solid fa-bolt text-2xl"></i> Oportunidades</h4>
-                        <p class="text-slate-100 text-lg font-medium leading-relaxed">Demanda PYME 24/7 y adopción masiva de WhatsApp API.</p>
-                    </div>
-                    <div class="foda-card p-10 bg-red-500/10 border border-red-500/30 rounded-[3.5rem] space-y-4 relative overflow-hidden group">
-                        <i class="fa-solid fa-circle-exclamation text-red-500/10 text-9xl absolute -right-6 -bottom-6 group-hover:scale-110 transition-transform"></i>
-                        <h4 class="text-red-400 font-black uppercase text-xs tracking-widest flex items-center gap-4"><i class="fa-solid fa-triangle-exclamation text-2xl"></i> Debilidades</h4>
-                        <p class="text-slate-100 text-lg font-medium leading-relaxed">Manualidad síncrona heredada y tiempos de respuesta variables.</p>
-                    </div>
-                    <div class="foda-card p-10 bg-orange-500/10 border border-orange-500/30 rounded-[3.5rem] space-y-4 relative overflow-hidden group">
-                        <i class="fa-solid fa-shield-halved text-orange-500/10 text-9xl absolute -right-6 -bottom-6 group-hover:scale-110 transition-transform"></i>
-                        <h4 class="text-orange-400 font-black uppercase text-xs tracking-widest flex items-center gap-4"><i class="fa-solid fa-lock text-2xl"></i> Amenazas</h4>
-                        <p class="text-slate-100 text-lg font-medium leading-relaxed">Competidores globales automatizados con bajo costo marginal.</p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- SLIDE 9: JUSTIFICACIÓN -->
-            <div class="slide flex-col space-y-10" data-title="Justificación">
-                <div class="flex items-center gap-6">
-                    <div class="p-5 bg-cyan-500/10 rounded-3xl border border-cyan-500/20"><i class="fa-solid fa-sack-dollar text-cyan-400 text-4xl"></i></div>
-                    <h2 class="text-5xl font-black text-white tracking-tighter">Justificación: Eficiencia COP</h2>
-                </div>
-                <div class="grid grid-cols-1 md:grid-cols-12 gap-12 flex-1 items-center overflow-y-auto">
-                    <div class="md:col-span-8 p-14 bg-slate-800/40 rounded-[4.5rem] text-slate-200 text-3xl leading-relaxed italic border border-white/10 shadow-inner relative overflow-hidden group">
-                        <i class="fa-solid fa-money-bill-trend-up text-emerald-500/5 text-[22rem] absolute -bottom-10 right-0 pointer-events-none group-hover:scale-110 transition-transform"></i>
-                        Ahorro neto anual proyectado: <span class="text-emerald-400 font-black tracking-tighter leading-none">$520.000.000 COP</span>. La IA reduce el costo por ticket de $22.500 a $850.
-                    </div>
-                    <div class="md:col-span-4 space-y-6">
-                        <div class="p-10 bg-slate-900 rounded-3xl border-l-8 border-red-500 flex flex-col justify-center items-center shadow-xl group hover:scale-105 transition-all"><i class="fa-solid fa-user-slash text-red-500 text-4xl mb-2"></i><span class="text-white font-black text-3xl">$22.500</span><p class="text-[10px] uppercase text-slate-500 font-black mt-2">Costo Manual</p></div>
-                        <div class="p-10 bg-slate-900 rounded-3xl border-l-8 border-emerald-500 flex flex-col justify-center items-center shadow-xl group hover:scale-105 transition-all"><i class="fa-solid fa-robot text-emerald-400 text-4xl mb-2"></i><span class="text-white font-black text-3xl">$850</span><p class="text-[10px] uppercase text-slate-500 font-black mt-2">Costo con IA</p></div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- SLIDE 10: ESTADO ACTUAL VS MEJORADO -->
-            <div class="slide flex-col space-y-10" data-title="Comparativa">
-                <h2 class="text-5xl font-black text-white text-center mb-10 tracking-tighter leading-none">Evolución de Paradigmas</h2>
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-12 relative flex-1 items-center">
-                    <div class="p-16 bg-slate-900/95 border-2 border-red-500/20 rounded-[4rem] min-h-[350px] relative shadow-2xl flex flex-col justify-center text-center">
-                        <div class="absolute -top-8 left-1/2 -translate-x-1/2 p-6 bg-red-500/20 rounded-[2rem] text-red-500"><i class="fa-solid fa-user-lock text-5xl"></i></div>
-                        <h4 class="text-slate-500 font-black mb-10 uppercase text-[11px] tracking-[1em]">Modelo Manual</h4>
-                        <p class="text-slate-200 text-3xl font-light italic leading-relaxed px-12">Reactivo, 40h/semana y dependencia humana absoluta.</p>
-                    </div>
-                    <div class="p-16 bg-cyan-500/10 border-2 border-cyan-500/40 rounded-[4rem] relative overflow-hidden min-h-[350px] shadow-2xl flex flex-col justify-center text-center group">
-                        <div class="absolute -top-8 left-1/2 -translate-x-1/2 p-6 bg-cyan-500/20 rounded-[2rem] text-cyan-400"><i class="fa-solid fa-bolt-auto text-5xl"></i></div>
-                        <h4 class="text-cyan-400 font-black mb-10 uppercase text-[11px] tracking-[1em]">Modelo con IA</h4>
-                        <p class="text-white text-4xl font-bold leading-tight px-12">Omnicanal, 24/7/365, resolución instantánea y precisión.</p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- SLIDE 11: ESTRATEGIAS -->
-            <div class="slide flex-col space-y-10" data-title="Estrategias">
-                <div class="flex items-center gap-6">
-                    <div class="p-5 bg-cyan-500/10 rounded-3xl border border-cyan-500/20"><i class="fa-solid fa-calendar-days text-cyan-400 text-4xl"></i></div>
-                    <h2 class="text-5xl font-black text-white tracking-tighter">Cronograma de Despliegue</h2>
-                </div>
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 flex-1 items-center overflow-y-auto">
-                    <div class="p-10 bg-slate-900 rounded-[3rem] border border-white/10 space-y-6 shadow-xl group hover:border-cyan-500 transition-all">
-                        <p class="text-cyan-400 font-black text-xs uppercase tracking-widest">Fase 1 (1-3 Meses)</p>
-                        <h4 class="text-white font-bold text-2xl">Cimentación</h4>
-                        <p class="text-slate-400 text-sm leading-relaxed">Data Mining de 24 meses históricos y desarrollo de prototipo MVP.</p>
-                    </div>
-                    <div class="p-10 bg-slate-900 rounded-[3rem] border border-white/10 space-y-6 shadow-xl group hover:border-emerald-500 transition-all">
-                        <p class="text-emerald-400 font-black text-xs uppercase tracking-widest">Fase 2 (4-8 Meses)</p>
-                        <h4 class="text-white font-bold text-2xl">Integración</h4>
-                        <p class="text-slate-400 text-sm leading-relaxed">Conexión total API CRM y lanzamiento piloto controlado al 20% clientes.</p>
-                    </div>
-                    <div class="p-10 bg-slate-900 rounded-[3rem] border border-white/10 space-y-6 shadow-xl group hover:border-indigo-500 transition-all">
-                        <p class="text-indigo-400 font-black text-xs uppercase tracking-widest">Fase 3 (9-12+ Meses)</p>
-                        <h4 class="text-white font-bold text-2xl">Escala</h4>
-                        <p class="text-slate-400 text-sm leading-relaxed">El chatbot asume el 85% de la carga total. Expansión proactiva.</p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- SLIDE 12: CAPACITACIÓN -->
-            <div class="slide flex-col space-y-10" data-title="Capacitación">
-                <div class="flex items-center gap-6">
-                    <div class="p-5 bg-cyan-500/10 rounded-3xl border border-cyan-500/20"><i class="fa-solid fa-graduation-cap text-cyan-400 text-4xl"></i></div>
-                    <h2 class="text-5xl font-black text-white tracking-tighter">Reskilling Humano Elite</h2>
-                </div>
-                <div class="grid grid-cols-1 md:grid-cols-12 gap-12 flex-1 items-center overflow-y-auto">
-                    <div class="md:col-span-8 p-16 bg-slate-800/40 rounded-[5rem] text-slate-100 text-3xl font-light leading-relaxed border border-white/15 shadow-2xl relative group">
-                        <i class="fa-solid fa-brain-circuit text-cyan-500/5 text-[22rem] absolute top-0 right-0 pointer-events-none group-hover:scale-110 transition-transform duration-1000"></i>
-                        Evolución del personal: Los ingenieros técnicos se convierten en Arquitectos de Experiencia y Supervisores de Calidad de IA.
-                    </div>
-                    <div class="md:col-span-4 space-y-10">
-                        <div class="p-10 bg-slate-900 rounded-[3.5rem] border-l-[18px] border-cyan-500 shadow-2xl group hover:bg-black transition-all flex flex-col items-center shadow-cyan-500/5"><i class="fa-solid fa-code text-cyan-500 text-4xl mb-4 group-hover:rotate-12 transition-transform"></i><h4 class="text-cyan-400 font-black text-[10px] uppercase mb-2 tracking-[0.6em]">Rol</h4><p class="text-2xl font-bold tracking-tighter text-white">Prompt Engineer</p></div>
-                        <div class="p-10 bg-slate-900 rounded-[3.5rem] border-l-[18px] border-emerald-500 shadow-2xl group hover:bg-black transition-all flex flex-col items-center shadow-emerald-500/5"><i class="fa-solid fa-database text-emerald-500 text-4xl mb-4 group-hover:rotate-12 transition-transform"></i><h4 class="text-emerald-400 font-black text-[10px] uppercase mb-2 tracking-[0.6em]">Rol</h4><p class="text-2xl font-bold tracking-tighter text-white">Analista Data</p></div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- SLIDE 13: BENEFICIOS -->
-            <div class="slide flex-col space-y-10" data-title="Beneficios">
-                <h2 class="text-6xl font-black text-white text-center mb-16 tracking-tighter leading-none">Beneficios Esperados Finales</h2>
-                <div class="grid grid-cols-1 gap-12 flex-1 justify-center max-w-6xl mx-auto w-full overflow-y-auto">
-                    <div class="flex items-center gap-20 p-16 bg-slate-900 rounded-[5rem] border border-white/10 hover:border-emerald-500/50 transition-all shadow-2xl group">
-                        <div class="w-40 h-40 rounded-full bg-emerald-500/20 flex items-center justify-center group-hover:scale-110 transition-transform shadow-lg border-4 border-emerald-500/20"><i class="fa-solid fa-hand-holding-dollar text-emerald-400 text-[6rem]"></i></div>
-                        <div><p class="text-slate-500 text-sm font-black uppercase tracking-[1em] mb-6">Ahorro Neto Anual</p><p class="text-[9rem] text-white font-black tracking-tighter leading-none">$520M COP</p></div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- SLIDE 14: CIERRE -->
-            <div class="slide flex-col items-center justify-center text-center space-y-20 py-16" data-title="Cierre">
-                <p class="text-cyan-400 font-black tracking-[1.5em] uppercase text-2xl">Universidad Simón Bolívar</p>
-                <div class="relative group">
-                    <div class="absolute inset-0 bg-cyan-500/30 blur-[200px] rounded-full group-hover:scale-150 transition-all duration-1000"></div>
-                    <i class="fa-solid fa-circle-check text-[18rem] text-white relative drop-shadow-[0_0_100px_rgba(34,211,238,0.8)]"></i>
-                </div>
-                <h2 class="text-8xl md:text-[15rem] font-black text-white tracking-tighter leading-none uppercase">¡Gracias!</h2>
-                <div class="pt-20 border-t-4 border-slate-800 w-full max-w-7xl space-y-8">
-                    <p class="text-cyan-400 font-black text-7xl uppercase tracking-tighter leading-none">YAROLT FRANCISCO GONZALEZ VASQUEZ</p>
-                    <div class="flex justify-center gap-32">
-                        <div class="flex items-center gap-10 text-slate-400 hover:text-white transition-colors"><i class="fa-solid fa-calendar-days text-5xl"></i><span class="font-black text-3xl uppercase tracking-[0.6em]">Marzo 2026</span></div>
-                        <div class="flex items-center gap-10 text-slate-400 hover:text-white transition-colors"><i class="fa-solid fa-graduation-cap text-5xl"></i><span class="font-black text-3xl uppercase tracking-[0.6em]">Ingeniería Sistemas</span></div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Navegación Adaptativa -->
-            <footer class="mt-auto p-10 md:p-14 flex justify-between items-center border-t-2 border-white/5 bg-black/40 z-[120] no-print">
-                <div class="flex items-center gap-10 lg:gap-20">
-                    <div class="flex flex-col">
-                        <span class="text-[10px] text-slate-500 font-black uppercase tracking-[1em] mb-2">Página</span>
-                        <div class="flex items-baseline gap-6">
-                            <span id="slide-number" class="text-7xl md:text-[9rem] font-black text-cyan-400 tracking-tighter leading-none">1</span>
-                            <span class="text-slate-700 font-bold text-5xl">/ 14</span>
-                        </div>
-                    </div>
-                    <div class="h-24 w-px bg-slate-800 hidden lg:block"></div>
-                    <div class="hidden lg:block max-w-md">
-                        <p class="text-[10px] text-slate-500 font-black uppercase tracking-[1em] mb-4">Sección</p>
-                        <p id="slide-title-display" class="text-slate-100 text-3xl font-black truncate tracking-tight uppercase"></p>
-                    </div>
-                </div>
-
-                <div class="flex gap-12">
-                    <button onclick="prevSlide()" class="btn-nav group flex items-center justify-center w-28 h-28 rounded-[4rem] border-2 border-slate-800 bg-slate-900/95 text-white shadow-2xl active:scale-90">
-                        <i class="fa-solid fa-chevron-left text-5xl"></i>
-                    </button>
-                    <button onclick="nextSlide()" id="next-btn" class="btn-nav flex items-center justify-center gap-12 px-20 h-28 rounded-[4rem] bg-cyan-500 text-slate-950 font-black text-3xl uppercase tracking-widest shadow-2xl active:scale-95 group">
-                        <span id="next-text">Siguiente</span>
-                        <i class="fa-solid fa-chevron-right text-4xl group-hover:translate-x-6 transition-transform duration-300"></i>
-                    </button>
-                </div>
-            </footer>
-
-        </main>
-    </div>
-
-    <script>
-        // Detección de dispositivo para escala panorámica en PC
-        const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
-        if (isMobile) {
-            document.body.classList.add('is-mobile');
-        } else {
-            document.body.classList.add('is-pc');
-        }
-
-        const slides = document.querySelectorAll('.slide');
-        const slideNumber = document.getElementById('slide-number');
-        const slideTitleDisplay = document.getElementById('slide-title-display');
-        const progressBar = document.getElementById('progress-bar');
-        const nextText = document.getElementById('next-text');
-        let currentSlide = 0;
-
-        function updateSlide() {
-            slides.forEach((s, i) => {
-                s.classList.remove('active');
-                if (i === currentSlide) s.classList.add('active');
-            });
-
-            const currentData = slides[currentSlide].getAttribute('data-title');
-            slideNumber.innerText = currentSlide + 1;
-            slideTitleDisplay.innerText = currentData;
-            
-            const progressPercentage = ((currentSlide + 1) / slides.length) * 100;
-            progressBar.style.width = progressPercentage + '%';
-            
-            if (currentSlide === slides.length - 1) {
-                nextText.innerText = "Finalizar";
-            } else {
-                nextText.innerText = "Siguiente";
-            }
-        }
-
-        function nextSlide() {
-            if (currentSlide < slides.length - 1) {
-                currentSlide++;
-                updateSlide();
-            }
-        }
-
-        function prevSlide() {
-            if (currentSlide > 0) {
-                currentSlide--;
-                updateSlide();
-            }
-        }
-
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'ArrowRight' || e.key === ' ') {
-                e.preventDefault();
-                nextSlide();
-            }
-            if (e.key === 'ArrowLeft') {
-                e.preventDefault();
-                prevSlide();
-            }
-        });
-
-        updateSlide();
-    </script>
 </body>
 </html>
